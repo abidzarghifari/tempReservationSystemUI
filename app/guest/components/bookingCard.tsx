@@ -153,9 +153,6 @@ export default function BookingCard({
         }
     }, [open]);
 
-
-
-
 	// 1. FETCH DATA KAMAR =================================
 	
 	const [rooms, setRooms] = useState<RoomOption[]>([]);

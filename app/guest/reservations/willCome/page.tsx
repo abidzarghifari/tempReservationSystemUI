@@ -12,6 +12,8 @@ export default function Page(){
     const [reservations, setReservations] = useState([]);
     const [openPay, setOpenPay] = useState(false);
     const [snapToken, setSnapToken] = useState('');
+    const [selectedReservation, setSelectedReservation] = useState(0);
+    const [selectedReservationCheckout, setSelectedReservationCheckout] = useState(0);
 
     useEffect(() => {
             const fetchReservation = async () => {
@@ -33,7 +35,45 @@ export default function Page(){
             };    
             fetchReservation();
 
-    }, []);
+    }, [selectedReservation,selectedReservationCheckout]);
+
+    useEffect(() => {
+        const fetchReservation = async () => {
+            try {
+                const response = await api.patch(`/web/updateIsCheckedIn/${selectedReservation}`); 
+                toast.success("checkin tercatat");
+            } catch (error) {
+                console.error("Gagal checkin", error);
+                toast.error("Gagal checkin");
+            } finally {
+                setSelectedReservation(0);
+            }
+        };
+
+        if (selectedReservation !== 0) {
+            fetchReservation();
+        }
+
+    }, [selectedReservation]);
+
+    useEffect(() => {
+        const fetchReservationCheckout = async () => {
+            try {
+                const response = await api.patch(`/web/updateIsCompletedStatus/${selectedReservationCheckout}`);
+                toast.success("checkout tercatat"); 
+            } catch (error) {
+                console.error("Gagal checkout", error);
+                toast.error("Gagal checkout");
+            } finally {
+                setSelectedReservationCheckout(0);
+            }
+        };
+
+        if (selectedReservationCheckout !== 0) {
+            fetchReservationCheckout();
+        }
+
+    }, [selectedReservationCheckout]);
 
     useEffect(() => {
             
@@ -167,20 +207,37 @@ export default function Page(){
                     </div>
                 </div>
 
+                
                 {/* Tombol */}
                 <div className="flex items-center justify-end gap-2 mt-3 sm:mt-0">
                      <a href="#" className="text-[10px] font-bold text-stone-400 hover:text-stone-600 uppercase tracking-wide">
                         Detail
                     </a>
-                    <button 
-                        onClick={() => {
-                            setOpenPay(true); 
-                            setSnapToken(reservation.snap_token);
-                        }} 
-                        className="px-5 py-2 bg-rose-700 text-white text-xs font-bold uppercase tracking-wide rounded shadow-sm hover:bg-rose-800 hover:shadow-md transition-all active:scale-95"
-                    >
-                        Pay Now
-                    </button>
+                    {reservation.status !== "PAID" && (
+                        <button 
+                            onClick={() => {
+                                setOpenPay(true); 
+                                setSnapToken(reservation.snap_token);
+                            }} 
+                            className="px-5 py-2 bg-rose-700 text-white text-xs font-bold uppercase tracking-wide rounded shadow-sm hover:bg-rose-800 hover:shadow-md transition-all active:scale-95"
+                        >
+                            Pay Now
+                        </button>
+                    )}
+                    {!reservation.is_checked_in && reservation.status == "PAID" && (
+                        <button onClick={() => {
+                                setSelectedReservation(reservation.id); 
+                            }} className="px-5 py-2 bg-rose-700 text-white text-xs font-bold uppercase tracking-wide rounded shadow-sm hover:bg-rose-800 hover:shadow-md transition-all active:scale-95">
+                            checkin
+                        </button>
+                    )}
+                    {reservation.is_checked_in && reservation.status == "PAID" && (
+                        <button onClick={() => {
+                                setSelectedReservationCheckout(reservation.id); 
+                            }}  className="px-5 py-2 bg-rose-700 text-white text-xs font-bold uppercase tracking-wide rounded shadow-sm hover:bg-rose-800 hover:shadow-md transition-all active:scale-95">
+                            checkout
+                        </button>
+                    )}                    
                 </div>
             </div>
 

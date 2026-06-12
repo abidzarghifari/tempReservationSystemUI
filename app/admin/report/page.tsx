@@ -332,11 +332,17 @@ export default function Page(){
 										className="object-cover z-0"
 									/>
 									<div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
+									
+									{room.is_fill ? ( 
+											<span className="absolute top-4 z-20 left-4 bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full border border-blue-200">Terisi</span>
+										): (
+											<span className="absolute top-4 z-20 left-4 bg-red-100 text-red-800 text-xs font-semibold px-3 py-1 rounded-full border border-red-200">Kosong</span>
+									)}
 
 									{room.is_occupied ? ( 
-											<span className="absolute top-4 z-20 right-4 bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full border border-blue-200">Ditempati</span>
+											<span className="absolute top-4 z-20 right-4 bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full border border-blue-200">Booked</span>
 										): (
-											<span className="absolute top-4 z-20 right-4 bg-red-100 text-red-800 text-xs font-semibold px-3 py-1 rounded-full border border-red-200">Kosong</span>
+											<span className="absolute top-4 z-20 right-4 bg-red-100 text-red-800 text-xs font-semibold px-3 py-1 rounded-full border border-red-200">Unbooked</span>
 									)}
 
 									<div className='relative z-20 p-2'>
